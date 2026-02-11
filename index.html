@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandCraft - AI Branding Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<div id="loading" class="loading hidden"><div class="spinner"></div><p>Processing...</p></div>
+<div id="toast"></div>
+
+<!-- Landing -->
+<div id="page-landing" class="page active">
+<div class="hero">
+<h1>BrandCraft</h1>
+<p class="subtitle">AI-Powered Branding for India</p>
+<p>Transform your vision into a powerful brand with AI</p>
+<div class="cta">
+<button class="btn primary" onclick="showPage('page-register')">Create Brand →</button>
+<button class="btn secondary" onclick="showPage('page-login')">Login</button>
+</div>
+<div class="features">
+<div class="feat"><span>✨</span><h3>AI Names</h3><p>Unique suggestions</p></div>
+<div class="feat"><span>🎨</span><h3>Logos</h3><p>Professional designs</p></div>
+<div class="feat"><span>💬</span><h3>Assistant</h3><p>Smart guidance</p></div>
+<div class="feat"><span>💰</span><h3>Costs</h3><p>Launch estimates</p></div>
+</div>
+</div>
+</div>
+
+<!-- Register -->
+<div id="page-register" class="page">
+<div class="auth">
+<div class="card">
+<h2>Create Account</h2>
+<form id="form-register" onsubmit="handleRegister(event)">
+<div class="field"><label>Name</label><input type="text" name="name" required></div>
+<div class="field"><label>Email</label><input type="email" name="email" required></div>
+<div class="field"><label>Password</label><input type="password" name="password" required minlength="6"></div>
+<button type="submit" class="btn primary full">Register</button>
+</form>
+<p class="link">Have account? <a href="#" onclick="showPage('page-login')">Login</a></p>
+<a href="#" onclick="showPage('page-landing')" class="back">← Back</a>
+</div>
+</div>
+</div>
+
+<!-- Login -->
+<div id="page-login" class="page">
+<div class="auth">
+<div class="card">
+<h2>Welcome Back</h2>
+<form id="form-login" onsubmit="handleLogin(event)">
+<div class="field"><label>Email</label><input type="email" name="email" required></div>
+<div class="field"><label>Password</label><input type="password" name="password" required></div>
+<button type="submit" class="btn primary full">Login</button>
+</form>
+<p class="link">No account? <a href="#" onclick="showPage('page-register')">Register</a></p>
+<a href="#" onclick="showPage('page-landing')" class="back">← Back</a>
+</div>
+</div>
+</div>
+
+<!-- Create Brand -->
+<div id="page-create" class="page">
+<nav class="nav"><div class="logo">BrandCraft</div><div class="right"><span id="user-create"></span><button class="btn sm" onclick="logout()">Logout</button></div></nav>
+<div class="container">
+<h1 class="title">Create Your Brand</h1>
+
+<div class="tools">
+<div class="tool">
+<h3>1. Brand Names</h3>
+<div class="field"><label>Idea</label><input type="text" id="inp-idea" placeholder="organic skincare..."></div>
+<div class="field"><label>Industry</label><input type="text" id="inp-ind"></div>
+<button class="btn primary" onclick="genNames()">Generate</button>
+<div id="res-names" class="res hidden"></div>
+</div>
+
+<div class="tool">
+<h3>2. Logo</h3>
+<div class="field"><label>Brand</label><input type="text" id="inp-logo-name"></div>
+<div class="field"><label>Style</label><select id="inp-style"><option value="minimalist">Minimalist</option><option value="modern">Modern</option><option value="vintage">Vintage</option></select></div>
+<div class="field"><label>Color</label><select id="inp-color"><option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option></select></div>
+<button class="btn primary" onclick="genLogo()">Generate</button>
+<div id="res-logo" class="res hidden"></div>
+</div>
+
+<div class="tool">
+<h3>3. Taglines</h3>
+<div class="field"><label>Brand</label><input type="text" id="inp-tag-name"></div>
+<div class="field"><label>Industry</label><input type="text" id="inp-tag-ind"></div>
+<div class="field"><label>Values</label><input type="text" id="inp-vals"></div>
+<button class="btn primary" onclick="genTags()">Generate</button>
+<div id="res-tags" class="res hidden"></div>
+</div>
+
+<div class="tool chat">
+<h3>4. AI Assistant</h3>
+<div id="msgs" class="msgs"></div>
+<div class="inp"><input id="inp-chat" placeholder="Ask..." onkeypress="if(event.key==='Enter')sendChat()"><button class="btn primary" onclick="sendChat()">Send</button></div>
+</div>
+
+<div class="tool">
+<h3>5. Summarize</h3>
+<div class="field"><label>Text</label><textarea id="inp-summ" rows="4"></textarea></div>
+<button class="btn primary" onclick="summ()">Summarize</button>
+<div id="res-summ" class="res hidden"></div>
+</div>
+</div>
+
+<div class="form-sec">
+<h2>Brand Registration</h2>
+<form id="form-brand" onsubmit="handleBrand(event)">
+<div class="grid">
+<div class="field"><label>Brand Name *</label><input id="inp-bname" name="brand_name" required></div>
+<div class="field"><label>Industry *</label><input id="inp-bindustry" name="industry" required></div>
+</div>
+<div class="field"><label>Tagline</label><input id="inp-btagline" name="tagline"></div>
+
+<h3>Founder</h3>
+<div class="grid">
+<div class="field"><label>Name *</label><input name="founder_name" required></div>
+<div class="field"><label>Email *</label><input type="email" name="founder_email" required></div>
+</div>
+<div class="field"><label>Phone *</label><input name="founder_phone" required></div>
+
+<h3>Strategy</h3>
+<div class="field"><label>Vision</label><textarea name="vision" rows="2"></textarea></div>
+<div class="field"><label>Mission</label><textarea name="mission" rows="2"></textarea></div>
+<div class="field"><label>Value Prop</label><textarea name="value_proposition" rows="2"></textarea></div>
+<div class="field"><label>Audience</label><textarea name="target_audience" rows="2"></textarea></div>
+<div class="field"><label>Timeline *</label>
+<select name="launch_timeline" required>
+<option value="">Select</option>
+<option value="1-3 months">1-3 months</option>
+<option value="3-6 months">3-6 months</option>
+<option value="6-12 months">6-12 months</option>
+</select>
+</div>
+
+<input type="hidden" id="h-logo" name="logo_url">
+<input type="hidden" id="h-style" name="logo_style">
+<input type="hidden" id="h-color" name="logo_color">
+
+<button type="submit" class="btn primary large">Create Brand</button>
+</form>
+</div>
+</div>
+</div>
+
+<!-- Cost -->
+<div id="page-cost" class="page">
+<nav class="nav"><div class="logo">BrandCraft</div><div class="right"><span id="user-cost"></span><button class="btn sm" onclick="logout()">Logout</button></div></nav>
+<div class="container">
+<h1 class="title">Launch Cost</h1>
+<div id="cost-data"></div>
+</div>
+</div>
+
+<!-- Dashboard -->
+<div id="page-dashboard" class="page">
+<nav class="nav"><div class="logo">BrandCraft</div><div class="right"><span id="user-dash"></span><button class="btn sm" onclick="logout()">Logout</button></div></nav>
+<div class="container">
+<h1 class="title">Dashboard</h1>
+<div id="dash-data"></div>
+</div>
+</div>
+
+<!-- Admin -->
+<div id="page-admin" class="page">
+<nav class="nav"><div class="logo">BrandCraft Admin</div><div class="right"><span id="user-admin"></span><button class="btn sm" onclick="logout()">Logout</button></div></nav>
+<div class="container">
+<h1 class="title">Admin</h1>
+<div id="admin-data"></div>
+</div>
+</div>
+
+<script src="static/js/app.js"></script>
+</body>
+</html>
